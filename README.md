@@ -1,5 +1,5 @@
-Fuchsia Open Source Template Repository
+Fuchsia Driver Template Repository
 =======================================
 
-This repository is a template that we will use when creating new open source
+This repository is a template that we will use when creating new driver
 repositories for Fuchsia.
