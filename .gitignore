@@ -21,3 +21,8 @@ tools/.versions/
 
 # Tools
 tools/bazel
+
+# Files related to ffx
+.build-dir
+.fuchsia/
+.fuchsia-build-config.json
