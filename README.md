@@ -1,15 +1,30 @@
-Fuchsia Driver Template Repository
+Fuchsia <change_me> Driver Repository
 =======================================
 
-This repository is a template that we will use when creating new driver
-repositories for Fuchsia.
+<change_me: This repository is a template that we will use when creating new
+driver repositories for Fuchsia>.
+
+Template repository is located in:
+https://fuchsia.googlesource.com/template/driver/
 
 Getting Started
 =======================================
 
 To perform an initial bootstrap, execute the following:
 
-1. In a terminal, fetch all git submodules:
+1. In a terminal, clone the repository:
+
+   ```posix-terminal
+   git clone https://fuchsia.googlesource.com/drivers/<change_me>
+   ```
+
+1. Change to that directory:
+
+   ```posix-terminal
+   cd <change_me>
+   ```
+
+1. Fetch all git submodules:
 
    ```posix-terminal
    git submodule init && git submodule update --recursive
@@ -29,3 +44,18 @@ To perform an initial bootstrap, execute the following:
 
 See the [getting started](https://fuchsia.dev/fuchsia-src/get-started/sdk/get-started-with-driver)
 guide for more info.
+
+Building And Testing Driver
+=======================================
+
+Run the full test-suite with:
+
+```posix-terminal
+tools/bazel test :tests
+```
+
+Run only the <change_me> driver tests with:
+
+```posix-terminal
+tools/bazel test <change_me>:<fuchsia_unittest_package_name>
+```
