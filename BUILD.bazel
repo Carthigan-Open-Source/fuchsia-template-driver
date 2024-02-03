@@ -4,33 +4,34 @@
 
 load(
     "@fuchsia_infra//infra:infra.bzl",
+    "FUCHSIA_TEST_TARGET",
     "fuchsia_builder_group",
     "fuchsia_test_group",
-    "fuchsia_tests",
 )
 
-common_test_deps = [
+qemu_common_tests = [
 ]
 
 fuchsia_test_group(
-    name = "target_tests",
+    name = "tests_qemu",
     product_bundle = "core.x64",
-    deps = common_test_deps,
+    test_target = FUCHSIA_TEST_TARGET.QEMU,
+    deps = qemu_common_tests,
 )
 
 fuchsia_test_group(
-    name = "target_tests_asan",
+    name = "tests_qemu_asan",
     asan_enabled = True,
     product_bundle = "core.x64",
-    deps = common_test_deps,
+    test_target = FUCHSIA_TEST_TARGET.QEMU,
+    deps = qemu_common_tests,
 )
 
-fuchsia_tests(
-    name = "tests",
-    deps = [
-        ":target_tests",
-        ":target_tests_asan",
-    ],
+fuchsia_test_group(
+    name = "tests_vim3",
+    product_bundle = "core.vim3",
+    test_target = FUCHSIA_TEST_TARGET.VIM3,
+    deps = [],
 )
 
 # buildifier: leave-alone
@@ -39,7 +40,9 @@ fuchsia_builder_group(
     build_only = [
     ],
     test_groups = [
-        ":tests",
+        ":tests_qemu",
+        ":tests_qemu_asan",
+        ":tests_vim3",
     ],
     cipd_uploads = [
     ],
