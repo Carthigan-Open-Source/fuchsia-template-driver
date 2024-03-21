@@ -14,7 +14,7 @@ qemu_common_tests = [
 
 fuchsia_test_group(
     name = "tests_qemu",
-    product_bundle = "core.x64",
+    product_bundle = "@fuchsia_products//:core.x64",
     test_target = FUCHSIA_TEST_TARGET.QEMU,
     deps = qemu_common_tests,
 )
@@ -22,14 +22,14 @@ fuchsia_test_group(
 fuchsia_test_group(
     name = "tests_qemu_asan",
     asan_enabled = True,
-    product_bundle = "core.x64",
+    product_bundle = "@fuchsia_products//:core.x64",
     test_target = FUCHSIA_TEST_TARGET.QEMU,
     deps = qemu_common_tests,
 )
 
 fuchsia_test_group(
     name = "tests_vim3",
-    product_bundle = "core.vim3",
+    product_bundle = "@fuchsia_products//:core.vim3",
     test_target = FUCHSIA_TEST_TARGET.VIM3,
     deps = [],
 )
