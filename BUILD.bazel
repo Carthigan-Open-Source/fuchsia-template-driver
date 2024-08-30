@@ -40,9 +40,10 @@ fuchsia_builder_group(
     build_only = [
     ],
     test_groups = [
-        ":tests_qemu",
-        ":tests_qemu_asan",
-        ":tests_vim3",
+        # Uncomment these as your tests are added!
+        # ":tests_qemu",
+        # ":tests_qemu_asan",
+        # ":tests_vim3",
     ],
     cipd_uploads = [
     ],
