@@ -28,17 +28,12 @@ local_repository(
 )
 
 load("@fuchsia_infra//:workspace.bzl", "fuchsia_infra_workspace")
-load("@fuchsia_infra//cipd:defs.bzl", "cipd_repository", "cipd_tool_repository")
+load("@fuchsia_infra//cipd:defs.bzl", "cipd_repository")
 load("@fuchsia_infra//shac:shac.bzl", "shac_deps")
 
 fuchsia_infra_workspace()
 
 shac_deps()
-
-# Create a common cipd binary which will be used to download prebuilts
-cipd_tool_repository(
-    name = "cipd_tool",
-)
 
 # Fetch the Fuchsia SDK and register it as a repostiory. The version that is
 # used is stored in the manifests/bazel_sdk.ensure file so it can be updated by
@@ -46,7 +41,6 @@ cipd_tool_repository(
 # new prebuilts.
 cipd_repository(
     name = "fuchsia_sdk",
-    cipd_bin = "@cipd_tool//:cipd",
     ensure_file = "//manifests:bazel_sdk.ensure",
 )
 
