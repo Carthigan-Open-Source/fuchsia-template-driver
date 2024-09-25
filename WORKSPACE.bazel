@@ -31,6 +31,16 @@ host_platform_repo(
     name = "host_platforms",
 )
 
+local_repository(
+    name = "rules_license",
+    path = "third_party/rules_license",
+)
+
+local_repository(
+    name = "rules_python",
+    path = "third_party/rules_python",
+)
+
 # The fuchsia_infra repository provides rules which allow us to work inside of
 # fuchsia's infrastructure.
 local_repository(
@@ -54,13 +64,6 @@ cipd_repository(
     name = "fuchsia_sdk",
     ensure_file = "//manifests:bazel_sdk.ensure",
 )
-
-load(
-    "@fuchsia_sdk//fuchsia:deps.bzl",
-    "rules_fuchsia_deps",
-)
-
-rules_fuchsia_deps()
 
 # The fuchsia toolchain contains tools like ffx and fidlc.
 register_toolchains("@fuchsia_sdk//:fuchsia_toolchain_sdk")
